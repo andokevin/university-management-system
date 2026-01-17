@@ -1,6 +1,6 @@
 const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-module.exports = (sequelize) => {
   const SemesterResult = sequelize.define('SemesterResult', {
     semester_result_id: {
       type: DataTypes.INTEGER,
@@ -22,9 +22,6 @@ module.exports = (sequelize) => {
       type: DataTypes.INTEGER,
       defaultValue: 0
     },
-    semester_decision: {
-      type: DataTypes.ENUM('Admitted', 'Admitted with compensation', 'Repeat', 'Deferred')
-    },
     semester_ranking: {
       type: DataTypes.INTEGER
     }
@@ -34,9 +31,8 @@ module.exports = (sequelize) => {
   });
 
   SemesterResult.associate = function(models) {
-    SemesterResult.belongsTo(models.StudentRegistration, { foreignKey: 'registration_id' });
-    SemesterResult.belongsTo(models.Semester, { foreignKey: 'semester_id' });
+    SemesterResult.belongsTo(models.StudentRegistration, { foreignKey: 'registration_id', onDelete: 'CASCADE' });
+    SemesterResult.belongsTo(models.Semester, { foreignKey: 'semester_id', onDelete: 'CASCADE' });
   };
 
-  return SemesterResult;
-};
+module.exports = SemesterResult;

@@ -1,13 +1,13 @@
 const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-module.exports = (sequelize) => {
   const Semester = sequelize.define('Semester', {
     semester_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true
     },
-    semester_specialization: {
+    semester_specialization_id: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
@@ -32,10 +32,9 @@ module.exports = (sequelize) => {
   });
 
   Semester.associate = function(models) {
-    Semester.belongsTo(models.Specialization, { foreignKey: 'specialization_id' });
-    Semester.hasMany(models.TeachingUnit, { foreignKey: 'semester_id' });
-    Semester.hasMany(models.SemesterResult, { foreignKey: 'semester_id' });
+    Semester.belongsTo(models.Specialization, { foreignKey: 'semester_specialization_id', onDelete: 'CASCADE' });
+    Semester.hasMany(models.TeachingUnit, { foreignKey: 'unit_semester_id', onDelete: 'CASCADE' });
+    Semester.hasMany(models.SemesterResult, { foreignKey: 'semester_id', onDelete: 'CASCADE' });
   };
 
-  return Semester;
-};
+module.exports = Semester;

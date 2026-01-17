@@ -1,6 +1,6 @@
 const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-module.exports = (sequelize) => {
   const Person = sequelize.define('Person', {
     person_id: {
       type: DataTypes.INTEGER,
@@ -8,12 +8,8 @@ module.exports = (sequelize) => {
       autoIncrement: true
     },
     person_type: {
-      type: DataTypes.ENUM('student', 'staff', 'applicant'),
+      type: DataTypes.ENUM('Etudiant', 'staff Administratif', 'Aspirant', 'Enseignant'),
       allowNull: false
-    },
-    person_national_id: {
-      type: DataTypes.STRING(50),
-      unique: true
     },
     person_first_name: {
       type: DataTypes.STRING(50),
@@ -42,7 +38,7 @@ module.exports = (sequelize) => {
       type: DataTypes.STRING(100)
     },
     person_gender: {
-      type: DataTypes.ENUM('M', 'F')
+      type: DataTypes.ENUM('M', 'F', 'Autre')
     },
     created_at: {
       type: DataTypes.DATE,
@@ -54,10 +50,11 @@ module.exports = (sequelize) => {
   });
 
   Person.associate = function(models) {
-    Person.hasOne(models.User, { foreignKey: 'person_id' });
-    Person.hasOne(models.Student, { foreignKey: 'person_id' });
-    Person.hasOne(models.Applicant, { foreignKey: 'person_id' });
+    Person.hasOne(models.Prospective, { foreignKey: 'prospective_person_id', onDelete: 'CASCADE' });
+    Person.hasOne(models.Student, { foreignKey: 'student_person_id', onDelete: 'CASCADE' });
+    Person.hasOne(models.Staff, { foreignKey: 'staff_person_id', onDelete: 'CASCADE' });
+    Person.hasMany(models.AuditLog, { foreignKey: 'person_id', onDelete: 'CASCADE' });
+    Person.hasOne(models.Teacher, { foreignKey: 'teacher_person_id', onDelete: 'CASCADE' });
   };
 
-  return Person;
-};
+  module.exports = Person;

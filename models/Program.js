@@ -1,13 +1,17 @@
 const { DataTypes } = require('sequelize');
 
-module.exports = (sequelize) => {
+const sequelize = require('../config/database');
   const Program = sequelize.define('Program', {
     program_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true
     },
-    program_university: {
+    program_university_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false
+    },
+    proram_responsible_id: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
@@ -20,7 +24,7 @@ module.exports = (sequelize) => {
       allowNull: false
     },
     program_level: {
-      type: DataTypes.ENUM('Bachelor', 'Master', 'PhD'),
+      type: DataTypes.ENUM('Licence', 'Master', 'Doctorat'),
       allowNull: false
     },
     program_field: {
@@ -35,9 +39,9 @@ module.exports = (sequelize) => {
   });
 
   Program.associate = function(models) {
-    Program.belongsTo(models.University, { foreignKey: 'university_id' });
-    Program.hasMany(models.Specialization, { foreignKey: 'program_id' });
+    Program.belongsTo(models.University, { foreignKey: 'program_university_id', onDelete: 'CASCADE' });
+    Program.hasMany(models.Specialization, { foreignKey: 'specialization_program_id', onDelete: 'CASCADE' });
+    Program.belongsTo(models.Staff, { foreignKey: 'program_responsible_id', onDelete: 'CASCADE' });
   };
 
-  return Program;
-};
+module.exports = Program;

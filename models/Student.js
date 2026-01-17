@@ -1,6 +1,6 @@
 const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-module.exports = (sequelize) => {
   const Student = sequelize.define('Student', {
     student_id: {
       type: DataTypes.INTEGER,
@@ -30,11 +30,12 @@ module.exports = (sequelize) => {
       allowNull: false
     },
     student_status: {
-      type: DataTypes.ENUM('active', 'graduated', 'dropped_out', 'expelled', 'transferred', 'suspended'),
-      defaultValue: 'active'
+      type: DataTypes.ENUM('Active', 'Diplomé', 'Abandonné', 'Exclu', 'Transferé', 'Suspendu'),
+      defaultValue: 'Active'
     },
     student_admission_type: {
-      type: DataTypes.ENUM('regular', 'transfer', 'international')
+      type: DataTypes.ENUM('Régulier', 'Transfert', 'International', 'Réintégration'),
+      defaultValue: 'Régulier'
     },
     student_high_school_origin: {
       type: DataTypes.STRING(100)
@@ -51,12 +52,10 @@ module.exports = (sequelize) => {
   });
 
   Student.associate = function(models) {
-    Student.belongsTo(models.Person, { foreignKey: 'person_id' });
-    Student.belongsTo(models.University, { foreignKey: 'university_id' });
-    Student.hasMany(models.StudentCard, { foreignKey: 'student_id' });
-    Student.hasMany(models.StudentRegistration, { foreignKey: 'student_id' });
-    Student.hasMany(models.Grade, { foreignKey: 'student_id' });
+    Student.belongsTo(models.Person, { foreignKey: 'student_person_id', onDelete: 'CASCADE' });
+    Student.belongsTo(models.University, { foreignKey: 'student_university_id', onDelete: 'CASCADE' });
+    Student.hasOne(models.StudentCard, { foreignKey: 'card_student_id', onDelete: 'CASCADE' });
+    Student.hasMany(models.StudentRegistration, { foreignKey: 'student_id', onDelete: 'CASCADE' });
+    Student.hasMany(models.Grade, { foreignKey: 'grade_student_id', onDelete: 'CASCADE' });
   };
-
-  return Student;
-};
+module.exports = Student;

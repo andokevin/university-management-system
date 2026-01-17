@@ -1,13 +1,13 @@
 const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-module.exports = (sequelize) => {
   const Competition = sequelize.define('Competition', {
     competition_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true
     },
-    competition_university: {
+    competition_university_id: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
@@ -16,7 +16,7 @@ module.exports = (sequelize) => {
       allowNull: false
     },
     competition_type: {
-      type: DataTypes.ENUM('bachelor', 'master', 'phd', 'specialized_school'),
+      type: DataTypes.ENUM('bachelor', 'master', 'license', 'phd', 'other'),
       allowNull: false
     },
     competition_opening_date: {
@@ -34,8 +34,8 @@ module.exports = (sequelize) => {
       type: DataTypes.TEXT  
     },
     competition_status: {
-      type: DataTypes.ENUM('open', 'closed', 'ongoing'),
-      defaultValue: 'open'
+      type: DataTypes.ENUM('Ouvert', 'Fermé', 'Encours', 'Annulé'),
+      defaultValue: 'Ouvert'
     }
   }, {
     tableName: 'competitions',
@@ -43,9 +43,7 @@ module.exports = (sequelize) => {
   });
 
   Competition.associate = function(models) {
-    Competition.belongsTo(models.University, { foreignKey: 'university_id' });
-    Competition.hasMany(models.Application, { foreignKey: 'competition_id' });
+    Competition.belongsTo(models.University, { foreignKey: 'competition_university_id', onDelete: 'CASCADE' });
+    Competition.hasMany(models.Application, { foreignKey: 'application_competition_id', onDelete: 'CASCADE' });
   };
-
-  return Competition;
-};
+module.exports = Competition;

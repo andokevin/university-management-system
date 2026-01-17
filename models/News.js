@@ -1,13 +1,13 @@
 const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-module.exports = (sequelize) => {
   const News = sequelize.define('News', {
     news_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true
     },
-    news_university: {
+    news_university_id_id: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
@@ -28,8 +28,8 @@ module.exports = (sequelize) => {
       allowNull: false
     },
     news_status: {
-      type: DataTypes.ENUM('published', 'draft'),
-      defaultValue: 'draft'
+      type: DataTypes.ENUM('Publié', 'creé', 'brouillon'),
+      defaultValue: 'brouillon'
     }
   }, {
     tableName: 'news',
@@ -37,8 +37,7 @@ module.exports = (sequelize) => {
   });
 
   News.associate = function(models) {
-    News.belongsTo(models.University, { foreignKey: 'university_id' });
+    News.belongsTo(models.University, { foreignKey: 'news_university_id', onDelete: 'CASCADE' });
   };
 
-  return News;
-};
+module.exports = News;

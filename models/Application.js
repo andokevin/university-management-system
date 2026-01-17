@@ -1,13 +1,12 @@
 const { DataTypes } = require('sequelize');
-
-module.exports = (sequelize) => {
+const sequelize = require('../config/database');
   const Application = sequelize.define('Application', {
     application_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true
     },
-    application_applicant: {
+    application_prospective_id: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
@@ -20,8 +19,8 @@ module.exports = (sequelize) => {
       defaultValue: DataTypes.NOW
     },
     application_status: {
-      type: DataTypes.ENUM('pending', 'validated', 'rejected', 'selected'),
-      defaultValue: 'pending'
+      type: DataTypes.ENUM('En Attente', 'Non Admis', 'Admis'),
+      defaultValue: 'En Attente'
     },
     application_file: {
       type: DataTypes.TEXT
@@ -32,9 +31,8 @@ module.exports = (sequelize) => {
   });
 
   Application.associate = function(models) {
-    Application.belongsTo(models.Applicant, { foreignKey: 'applicant_id' });
-    Application.belongsTo(models.Competition, { foreignKey: 'competition_id' });
+    Application.belongsTo(models.Prospective, { foreignKey: 'application_prospective_id', onDelete: 'CASCADE' });
+    Application.belongsTo(models.Competition, { foreignKey: 'application_competition', onDelete: 'CASCADE' });
   };
 
-  return Application;
-};
+module.exports = Application;

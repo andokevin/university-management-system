@@ -1,21 +1,21 @@
 const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-module.exports = (sequelize) => {
   const Grade = sequelize.define('Grade', {
     grade_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true
     },
-    grade_student: {
+    grade_student_id: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
-    grade_course: {
+    grade_course_id: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
-    grade_registration: {
+    grade_registration_id: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
@@ -27,10 +27,6 @@ module.exports = (sequelize) => {
     },
     grade_course_average: {
       type: DataTypes.DECIMAL(4, 2)
-    },
-    grade_validation_status: {
-      type: DataTypes.ENUM('Validated', 'Not Validated', 'Retake'),
-      defaultValue: 'Not Validated'
     },
     grade_earned_credits: {
       type: DataTypes.INTEGER,
@@ -49,10 +45,9 @@ module.exports = (sequelize) => {
   });
 
   Grade.associate = function(models) {
-    Grade.belongsTo(models.Student, { foreignKey: 'student_id' });
-    Grade.belongsTo(models.Course, { foreignKey: 'course_id' });
-    Grade.belongsTo(models.StudentRegistration, { foreignKey: 'registration_id' });
-  };
+    Grade.belongsTo(models.Student, { foreignKey: 'grade_student_id', onDelete: 'CASCADE' });
+    Grade.belongsTo(models.Course, { foreignKey: 'grade_course_id', onDelete: 'CASCADE' });
+    Grade.belongsTo(models.StudentRegistration, { foreignKey: 'grade_registration_id', onDelete: 'CASCADE' });
+  };  
 
-  return Grade;
-};
+  module.exports = Grade;

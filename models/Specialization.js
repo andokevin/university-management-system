@@ -1,18 +1,22 @@
 const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-module.exports = (sequelize) => {
   const Specialization = sequelize.define('Specialization', {
     specialization_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true
     },
-    specialization_program: {
+    specialization_program_id: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
     specialization_code: {
       type: DataTypes.STRING(20),
+      allowNull: false
+    },
+    specialization_responsible_id: {
+      type: DataTypes.INTEGER,
       allowNull: false
     },
     specialization_name: {
@@ -36,10 +40,11 @@ module.exports = (sequelize) => {
   });
 
   Specialization.associate = function(models) {
-    Specialization.belongsTo(models.Program, { foreignKey: 'program_id' });
-    Specialization.hasMany(models.Semester, { foreignKey: 'specialization_id' });
-    Specialization.hasMany(models.StudentRegistration, { foreignKey: 'specialization_id' });
+    Specialization.belongsTo(models.Program, { foreignKey: 'specialization_program_id', onDelete: 'CASCADE' });
+    Specialization.hasMany(models.Semester, { foreignKey: 'semester_specialization_id', onDelete: 'CASCADE' });
+    Specialization.hasMany(models.StudentRegistration, { foreignKey: 'specialization_id', onDelete: 'CASCADE' });
+    Specialization.belongsTo(models.Staff, { foreignKey: 'specialization_responsible_id', onDelete: 'CASCADE' });
+    Specialization.hasMany(models.TeachingUnit, { foreignKey: 'unit_specialization_id', onDelete: 'CASCADE' });
   };
 
-  return Specialization;
-};
+  module.exports = Specialization;

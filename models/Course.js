@@ -1,20 +1,16 @@
 const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-module.exports = (sequelize) => {
   const Course = sequelize.define('Course', {
     course_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true
     },
-    course_unit: {
-      type: DataTypes.INTEGER,
-      allowNull: false
-    },
-    course_teacher: {
-      type: DataTypes.INTEGER,
-      allowNull: false
-    },
+      course_unit_id: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+      },
     course_code: {
       type: DataTypes.STRING(20),
       allowNull: false
@@ -49,10 +45,9 @@ module.exports = (sequelize) => {
   });
 
   Course.associate = function(models) {
-    Course.belongsTo(models.TeachingUnit, { foreignKey: 'unit_id' });
-    Course.belongsTo(models.User, { foreignKey: 'teacher_id' });
-    Course.hasMany(models.Grade, { foreignKey: 'course_id' });
+    Course.belongsTo(models.TeachingUnit, { foreignKey: 'course_unit_id', onDelete: 'CASCADE' });
+    Course.belongsTo(models.Teacher, { foreignKey: 'course_teacher_id', onDelete: 'CASCADE' });
+    Course.hasMany(models.Grade, { foreignKey: 'grade_course_id', onDelete: 'CASCADE' });
   };
 
-  return Course;
-};
+  module.exports = Course;
