@@ -11,6 +11,18 @@ const Establishment = sequelize.define('Establishment', {
     allowNull: false,
     unique: true
   },
+  establishment_images: {
+    type: DataTypes.STRING,
+    allowNull: true
+  },
+  establishment_description: {
+    type: DataTypes.TEXT,
+    allowNull: true
+  },
+  establishment_city: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
   establishment_address: {
     type: DataTypes.STRING,
     allowNull: true

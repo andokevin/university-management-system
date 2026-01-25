@@ -19,8 +19,13 @@ const sequelize = require('../config/database');
       type: DataTypes.STRING(50),
       allowNull: false
     },
+    person_image:{
+      type: DataTypes.STRING(255),
+      allowNull: true
+    },
     person_birth_date: {
-      type: DataTypes.DATE
+      type: DataTypes.DATE,
+      allowNull: false
     },
     person_birth_place: {
       type: DataTypes.STRING(100)
@@ -36,6 +41,10 @@ const sequelize = require('../config/database');
     },
     person__email: {
       type: DataTypes.STRING(100)
+    },
+    person_password: {
+      type: DataTypes.STRING(255),
+      allowNull: false
     },
     person_gender: {
       type: DataTypes.ENUM('M', 'F', 'Autre')

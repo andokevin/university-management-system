@@ -1,4 +1,4 @@
-const { Person, User, Student, Applicant, University, Sequelize } = require('../models');
+const { Person, Prospective, Student, prospective, University, Sequelize } = require('../models');
 const { Op } = Sequelize;
 
 class PersonService {
@@ -27,7 +27,7 @@ class PersonService {
     return await Person.findByPk(personId, {
       include: [
         { 
-          model: User,
+          model: Prospective,
           include: [{
             model: University,
             attributes: ['university_id', 'university_name', 'university_code']
@@ -41,7 +41,7 @@ class PersonService {
           }]
         },
         { 
-          model: Applicant,
+          model: prospective,
           include: ['Application']
         }
       ]
@@ -53,7 +53,7 @@ class PersonService {
       where: { national_id: nationalId },
       include: [
         { 
-          model: User,
+          model: Prospective,
           include: ['University']
         },
         { 
@@ -61,7 +61,7 @@ class PersonService {
           include: ['University']
         },
         { 
-          model: Applicant,
+          model: prospective,
           include: ['Application']
         }
       ]
@@ -114,7 +114,7 @@ class PersonService {
       where: whereClause,
       include: [
         { 
-          model: User, 
+          model: Prospective, 
           include: [{
             model: University,
             attributes: ['university_id', 'university_name']
@@ -128,7 +128,7 @@ class PersonService {
           }]
         },
         { 
-          model: Applicant
+          model: prospective
         }
       ],
       limit: 50,
@@ -140,18 +140,18 @@ class PersonService {
     return await Person.findOne({
       where: { personal_email: email },
       include: [
-        { model: User },
+        { model: Prospective },
         { model: Student },
-        { model: Applicant }
+        { model: prospective }
       ]
     });
   }
 
   async getPersonsWithMultipleRoles() {
-    // Personnes qui ont à la fois un compte User et Student (cas rare mais possible)
+    // Personnes qui ont à la fois un compte Prospective et Student (cas rare mais possible)
     const persons = await Person.findAll({
       include: [
-        { model: User, required: true },
+        { model: Prospective, required: true },
         { model: Student, required: true }
       ]
     });

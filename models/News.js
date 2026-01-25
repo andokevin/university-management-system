@@ -30,7 +30,15 @@ const sequelize = require('../config/database');
     news_status: {
       type: DataTypes.ENUM('Publié', 'creé', 'brouillon'),
       defaultValue: 'brouillon'
-    }
+    },
+    news_images:{
+      types: DataTypes.STRING(255),
+      allowNull: true
+    },
+    news_target: {
+      type: DataTypes.ENUM('Public', 'Université', 'Parcours', 'Mention', 'Ecole', 'Staff'),
+      allowNull: false
+    },
   }, {
     tableName: 'news',
     timestamps: false

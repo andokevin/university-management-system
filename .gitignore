@@ -1,0 +1,84 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Node
+node_modules/
+dist/
+build/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.pyo
+*.pyd
+venv/
+.venv/
+env/
+ENV/
+pip-log.txt
+
+# Virtualenvs created by some tools
+.mypy_cache/
+.coverage
+coverage/
+coverage.xml
+htmlcov/
+
+# Java / JVM
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+
+# Rust
+target/
+
+# Go
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# IDEs / editors
+.vscode/
+.idea/
+*.iml
+*.sublime-workspace
+*.sublime-project
+
+# Docker
+docker-compose.override.yml
+!.env.example
+.env
+.env.local
+.env.*.local
+
+# Misc
+*.swp
+*~
+.cache/
+thumbs.db
+*.bak
+*.orig
+
+# Certificates/keys
+*.pem
+*.key

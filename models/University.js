@@ -16,6 +16,10 @@ const University = sequelize.define('University', {
     type: DataTypes.STRING(100),
     allowNull: false
   },
+  university_images:{
+    type: DataTypes.STRING(255),
+    allowNull: false,
+  },
   university_address: {
     type: DataTypes.TEXT
   },
@@ -35,6 +39,17 @@ const University = sequelize.define('University', {
   university_registration_date: {
     type: DataTypes.DATE,
     defaultValue: DataTypes.NOW
+  },
+  university_description: {
+    type: DataTypes.TEXT
+  },
+  university_type: {
+    type: DataTypes.ENUM('Public', 'Privé'),
+    allowNull: false
+  },
+  university_province: {
+    type: DataTypes.STRING(50),
+    allowNull: false
   }
 }, {
   tableName: 'universities',

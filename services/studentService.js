@@ -15,7 +15,7 @@ class StudentService {
       include: [
         { 
           model: Person,
-          attributes: ['first_name', 'last_name', 'birth_date', 'nationality', 'phone', 'personal_email']
+          attributes: ['person_first_name', 'person_last_name', 'person_birth_date', 'person_nationality', 'person_phone', 'person__email']
         },
         { 
           model: University,
@@ -39,7 +39,7 @@ class StudentService {
         },
         {
           model: StudentCard,
-          attributes: ['card_id', 'card_number', 'status', 'issue_date', 'expiration_date']
+          attributes: ['card_id', 'card_number', 'card_status', 'card_issue_date', 'card_expiration_date']
         },
         {
           model: StudentRegistration,
